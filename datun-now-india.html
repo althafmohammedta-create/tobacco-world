@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datun Now · Delivery across India</title>
+<style>
+[hidden]{display:none!important}
+:root{--bg:#000;--card:#121212;--line:#2a2a2a;--ink:#fff;--muted:#b3b3b3;--red:#e11d2e;--red-txt:#ff4d4d;--err:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100%}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#000;border-bottom:2px solid var(--red);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px}
+h1{margin:0;font-size:1.3rem;letter-spacing:.08em}
+h1 span{color:var(--red)}
+h2{color:var(--red-txt);margin:8px 0 12px;font-size:1.35rem}
+main{max-width:960px;margin:0 auto;padding:16px 16px 120px}
+.muted{color:var(--muted);margin:4px 0;font-size:.9rem}
+.hero{padding:8px 0 4px}
+.hero h2{font-size:1.5rem;color:#fff;margin:0 0 6px}
+.hero em{color:var(--red-txt);font-style:normal}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0c0c0c;color:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.search{margin:8px 0}
+.tabs{display:flex;gap:8px;margin:8px 0 14px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:#000;color:#fff;padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1rem}
+.ico{font-size:2rem}
+.rowp{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.btn.sm{padding:6px 14px}
+.btn.wide{width:100%;margin-top:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+.ghost.wide{width:100%;margin-top:10px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--red);background:#000;color:var(--red-txt);font:inherit;font-size:1.1rem;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));font:inherit;font-weight:700;border:0;cursor:pointer;width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.tot{font-weight:800;color:var(--red-txt);font-size:1.1rem}
+.field{display:grid;gap:6px;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0 0;padding:10px}
+legend{color:var(--red-txt);padding:0 6px}
+.radio{display:flex;gap:8px;align-items:center;margin:6px 0;color:#fff}
+.err{color:var(--err);min-height:1.3em;margin:6px 0}
+.steps{list-style:none;padding:0;margin:12px 0}
+.steps li{padding:10px 12px;border-left:3px solid var(--line);color:var(--muted);margin-bottom:6px}
+.steps li.done{border-color:var(--red);color:#fff}
+.ph{color:var(--red-txt)}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>DATUN<span>NOW</span></h1>
+  <nav style="display:flex;gap:8px">
+    <button class="ghost" data-go="orders">Orders</button>
+    <button class="btn" data-go="cart">Cart <b id="cartCount">0</b></button>
+  </nav>
+</header>
+
+<main>
+  <section id="v-shop">
+    <div class="hero">
+      <h2>Miswak &amp; hookah charcoal, <em>delivered to you</em></h2>
+      <p class="muted">Estimated delivery 20–30 min in serviceable areas. Free delivery on orders above ₹499.</p>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Search products" aria-label="Search products">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-cat="all">All</button>
+      <button class="tab" data-cat="miswak">Miswak</button>
+      <button class="tab" data-cat="charcoal">Hookah charcoal</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="bar" id="bar" data-go="cart" hidden><span id="barCount"></span><span>View cart →</span></button>
+  </section>
+
+  <section id="v-cart" hidden>
+    <h2>Your cart</h2>
+    <div class="panel">
+      <div id="cartItems"></div>
+      <div class="line"><span>Subtotal</span><span id="sub"></span></div>
+      <div class="line"><span>Delivery</span><span id="fee"></span></div>
+      <div class="line tot"><span>Total</span><span id="tot"></span></div>
+    </div>
+    <p class="muted" id="freeNote"></p>
+    <button class="btn wide" id="toCheckout" data-go="checkout">Checkout</button>
+    <button class="ghost wide" data-go="shop">Continue shopping</button>
+  </section>
+
+  <section id="v-checkout" hidden>
+    <h2>Checkout</h2>
+    <div class="panel">
+      <label class="field">Full name<input id="name" autocomplete="name"></label>
+      <label class="field">Mobile number<input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label>
+      <label class="field">Delivery address<textarea id="address" rows="2" placeholder="Flat, building, street, locality"></textarea></label>
+      <div class="two">
+        <label class="field">State / UT<select id="state"></select></label>
+        <label class="field">PIN code<input id="pin" inputmode="numeric" maxlength="6"></label>
+      </div>
+      <fieldset>
+        <legend>Payment</legend>
+        <label class="radio"><input type="radio" name="pay" checked> Cash on delivery</label>
+        <label class="radio muted"><input type="radio" name="pay" disabled> Online payment (after payment setup)</label>
+      </fieldset>
+    </div>
+    <p class="err" id="coErr" role="alert"></p>
+    <button class="btn wide" id="place">Place order</button>
+    <button class="ghost wide" data-go="cart">Back to cart</button>
+  </section>
+
+  <section id="v-track" hidden>
+    <h2>Order <span id="trackId"></span></h2>
+    <ol class="steps" id="steps"></ol>
+    <p class="muted">Status shown here is a demo. Live tracking needs the backend and driver app.</p>
+    <button class="btn wide" data-go="shop">Back to shop</button>
+  </section>
+
+  <section id="v-orders" hidden>
+    <h2>Your orders</h2>
+    <div id="orderList"></div>
+    <button class="ghost wide" data-go="shop">Back to shop</button>
+  </section>
+
+  <footer>
+    <p>Sold by <b class="ph">[Legal entity name]</b>, GSTIN <b class="ph">[to be added]</b>. Grievance officer: <b class="ph">[name, email, phone]</b>. Returns, refunds and cancellations: <b class="ph">[policy to be added]</b>. Prices must match the MRP printed on packs.</p>
+    <p class="ph">Prototype: sample products, prices and order status are demo data. Payments, delivery and accounts need a live backend before launch.</p>
+  </footer>
+</main>
+
+<script>
+const FREE_AT = 499, FEE = 25;
+const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+const PRODUCTS = [
+  { id:'m1', cat:'miswak',   name:'Miswak twigs, natural',      size:'10 pcs', price:40,  icon:'🌿' },
+  { id:'m2', cat:'miswak',   name:'Miswak twigs, mint',         size:'10 pcs', price:50,  icon:'🌿' },
+  { id:'m3', cat:'miswak',   name:'Miswak powder',              size:'50 g',   price:99,  icon:'🌿' },
+  { id:'m4', cat:'miswak',   name:'Miswak twigs, family pack',  size:'30 pcs', price:110, icon:'🌿' },
+  { id:'c1', cat:'charcoal', name:'Coconut hookah charcoal',    size:'1 kg',   price:299, icon:'🔥' },
+  { id:'c2', cat:'charcoal', name:'Quick-light hookah charcoal',size:'500 g',  price:179, icon:'🔥' }
+];
+const STEPS = ['Order placed','Packed','Out for delivery','Delivered'];
+
+let cat = 'all', q = '', cart = {}, orders = [], timer = null;
+const $ = id => document.getElementById(id);
+const P = id => PRODUCTS.find(p => p.id === id);
+const rs = n => '₹' + n.toLocaleString('en-IN');
+
+function totals() {
+  const sub = Object.entries(cart).reduce((s, [id, n]) => s + P(id).price * n, 0);
+  const fee = sub === 0 ? 0 : (sub >= FREE_AT ? 0 : FEE);
+  return { sub, fee, total: sub + fee };
+}
+
+function change(id, d) {
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if (!cart[id]) delete cart[id];
+  renderShop();
+  renderCart();
+}
+
+function renderShop() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cat === cat)));
+  const list = PRODUCTS.filter(p => (cat === 'all' || p.cat === cat) && (!q || p.name.toLowerCase().includes(q)));
+  $('grid').innerHTML = list.length ? list.map(p => {
+    const n = cart[p.id] || 0;
+    const action = n
+      ? `<div class="step"><button data-id="${p.id}" data-d="-1" aria-label="Remove one">−</button><b>${n}</b><button data-id="${p.id}" data-d="1" aria-label="Add one">+</button></div>`
+      : `<button class="btn sm" data-id="${p.id}" data-d="1">Add</button>`;
+    return `<article class="card"><div class="ico" aria-hidden="true">${p.icon}</div><h3>${p.name}</h3><p class="muted">${p.size}</p><div class="rowp"><strong>${rs(p.price)}</strong>${action}</div></article>`;
+  }).join('') : '<p class="muted">No products match your search.</p>';
+  const count = Object.values(cart).reduce((s, x) => s + x, 0);
+  $('cartCount').textContent = count;
+  $('bar').hidden = !count;
+  $('barCount').textContent = `${count} item${count > 1 ? 's' : ''} · ${rs(totals().total)}`;
+}
+
+function renderCart() {
+  const ids = Object.keys(cart), t = totals();
+  $('cartItems').innerHTML = ids.length ? ids.map(id => {
+    const p = P(id);
+    return `<div class="line"><span>${p.name}<br><span class="muted">${rs(p.price)} each</span></span><span class="step"><button data-id="${id}" data-d="-1" aria-label="Remove one">−</button><b>${cart[id]}</b><button data-id="${id}" data-d="1" aria-label="Add one">+</button></span></div>`;
+  }).join('') : '<p class="muted">Your cart is empty.</p>';
+  $('sub').textContent = rs(t.sub);
+  $('fee').textContent = t.sub ? (t.fee ? rs(t.fee) : 'Free') : '—';
+  $('tot').textContent = rs(t.total);
+  $('freeNote').textContent = t.sub && t.sub < FREE_AT ? `Add ${rs(FREE_AT - t.sub)} more for free delivery.` : '';
+  $('toCheckout').disabled = !ids.length;
+}
+
+function renderOrders() {
+  $('orderList').innerHTML = orders.length ? orders.map(o => `
+    <div class="panel">
+      <div class="line"><strong>#${o.id}</strong><span class="muted">${o.when.toLocaleString('en-IN')}</span></div>
+      <p class="muted">${Object.keys(o.items).length} item(s) · ${rs(o.total)} · Cash on delivery</p>
+    </div>`).join('') : '<p class="muted">No orders yet.</p>';
+}
+
+function startTrack(id) {
+  clearTimeout(timer);
+  let i = 0;
+  $('trackId').textContent = '#' + id;
+  const draw = () => { $('steps').innerHTML = STEPS.map((s, k) => `<li class="${k <= i ? 'done' : ''}">${s}</li>`).join(''); };
+  const tick = () => { if (i < STEPS.length - 1) { i++; draw(); timer = setTimeout(tick, 4000); } };
+  draw();
+  timer = setTimeout(tick, 4000);
+}
+
+function err(m) { $('coErr').textContent = m; }
+
+function place() {
+  err('');
+  const v = { name: $('name').value.trim(), phone: $('phone').value.trim(), addr: $('address').value.trim(), st: $('state').value, pin: $('pin').value.trim() };
+  if (!Object.keys(cart).length) return err('Your cart is empty.');
+  if (v.name.length < 2) return err('Enter your full name.');
+  if (!/^[6-9]\d{9}$/.test(v.phone)) return err('Enter a valid 10-digit mobile number.');
+  if (v.addr.length < 10) return err('Enter a complete delivery address.');
+  if (!v.st) return err('Choose your state or union territory.');
+  if (!/^[1-9]\d{5}$/.test(v.pin)) return err('Enter a valid 6-digit PIN code.');
+  const id = String(Math.floor(100000 + Math.random() * 900000));
+  orders.unshift({ id, items: { ...cart }, total: totals().total, when: new Date() });
+  cart = {};
+  renderShop();
+  renderCart();
+  startTrack(id);
+  go('track');
+}
+
+function go(v) {
+  if (v === 'shop') renderShop();
+  if (v === 'cart') renderCart();
+  if (v === 'checkout' && !Object.keys(cart).length) return;
+  if (v === 'checkout') renderCart();
+  if (v === 'orders') renderOrders();
+  ['shop', 'cart', 'checkout', 'track', 'orders'].forEach(x => { $('v-' + x).hidden = x !== v; });
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { go(g.dataset.go); return; }
+  const c = e.target.closest('[data-cat]');
+  if (c) { cat = c.dataset.cat; renderShop(); return; }
+  const b = e.target.closest('[data-id]');
+  if (b) change(b.dataset.id, +b.dataset.d);
+});
+
+$('state').innerHTML = '<option value="">Select state / UT</option>' + STATES.map(s => `<option>${s}</option>`).join('');
+$('search').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); renderShop(); });
+$('phone').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('pin').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('place').onclick = place;
+renderShop();
+renderCart();
+</script>
+</body>
+</html>
